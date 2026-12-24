@@ -1,6 +1,7 @@
 package org.yearup.controllers;
 
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.yearup.models.ShoppingCart;
@@ -18,6 +19,8 @@ public class ShoppingCartController
     private ShoppingCartService shoppingCartService;
     private UserService userService;
 
+
+
     public ShoppingCartController(
             ShoppingCartService shoppingCartService,
             UserService userService)
@@ -27,19 +30,28 @@ public class ShoppingCartController
     }
 
 
+    @GetMapping
     public ShoppingCart getCart(Principal principal)
     {
-        // get the currently logged in username
         String userName = principal.getName();
-        // find database user by username
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
+        return shoppingCartService.getCart(userId);
+    }
+
+    @PostMapping("/products/{productId}")
+    public ResponseEntity<ShoppingCart>addProduct(
+            @PathVariable int productId, Principal principal)
+    {String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
 
-        // use the shoppingCartService to get all items in the cart and return the cart
-        return null;
-    }
+        shoppingCartService.addProduct(userId, productId);
 
-    // add a POST method to add a product to the cart - the url should be
+        ShoppingCart cart = shoppingCartService.getCart(userId);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(cart);
+    }
     // http://localhost:8080/cart/products/15  (15 is the productId to be added)
     // return the updated cart with status 201 Created
 
