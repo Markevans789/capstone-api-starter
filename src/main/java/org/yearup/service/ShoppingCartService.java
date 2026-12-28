@@ -41,4 +41,8 @@ public class ShoppingCartService
     {
         // TODO: Delete all cart items for this user
     }
+
+    public ShoppingCart getCart(int userId) {
+        return null;
+    }
 }
