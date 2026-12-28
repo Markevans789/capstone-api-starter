@@ -17,6 +17,7 @@ import java.util.List;
 public class ProductsController
 {
     private final ProductService productService;
+    private Object product;
 
     public ProductsController(ProductService productService)
     {
