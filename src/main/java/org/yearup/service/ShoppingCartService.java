@@ -7,11 +7,12 @@ import org.yearup.repository.ShoppingCartRepository;
 @Service
 public class ShoppingCartService
 {
-    // a shopping cart is built from cart rows plus a product lookup for each row
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
 
-    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService)
+    public ShoppingCartService(
+            ShoppingCartRepository shoppingCartRepository,
+            ProductService productService)
     {
         this.shoppingCartRepository = shoppingCartRepository;
         this.productService = productService;
@@ -19,10 +20,26 @@ public class ShoppingCartService
 
     public ShoppingCart getByUserId(int userId)
     {
-        // load the user's cart rows, look up each product, and build the ShoppingCart
+        // TODO: Retrieve the user's shopping cart
         return null;
     }
 
+    // POST: Add a product
+    public void addProduct(int userId, int productId)
+    {
+        // TODO: Add product or increase quantity
+    }
 
-    // add additional methods here
+    // PUT: Update quantity
+    public void updateProduct(int userId, int productId, int quantity)
+    {
+        // TODO: Update existing product quantity
+    }
+
+    // DELETE: Clear shopping cart
+    public void clearCart(int userId)
+    {
+        // TODO: Delete all cart items for this user
+    }
 }
+

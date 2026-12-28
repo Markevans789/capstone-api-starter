@@ -1,5 +1,5 @@
-package org.yearup.controllers;
-
+package org.yearup.controller
+s;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -57,12 +57,12 @@ public class ShoppingCartController
 
         return shoppingCartService.getCart(userId);
     }
-    // http://localhost:8080/cart/products/15  (15 is the productId to be added)
+    // http://localhost:8080/cart/products/15 (15 is the productId to be added)
     // return the updated cart with status 201 Created
 
 
     // add a PUT method to update an existing product in the cart - the url should be
-    // http://localhost:8080/cart/products/15  (15 is the productId to be updated)
+    // http://localhost:8080/cart/products/15 (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
 
 
@@ -77,6 +77,6 @@ public class ShoppingCartController
 
         return shoppingCartService.getCart(userId);
     }
-    // http://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
+    // http://localhost:8080/cart - return the (now empty) cart so the front end can refresh it (200 OK)
 
 }
