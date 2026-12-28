@@ -46,12 +46,14 @@ public class ProductsController
     }
 
     @PostMapping()
-    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Product> addProduct(@RequestBody Product product)
     {
         Product saved = productService.create(product);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
+
 
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
