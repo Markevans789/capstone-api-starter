@@ -3,21 +3,24 @@ package org.yearup.models.authentication;
 import java.util.Objects;
 
 public class Authority {
-
    private String name;
 
-   public String getName() {
-      return name;
-   }
-
-   public void setName(String name) {
-      this.name = name;
-   }
-
+   // Constructor
    public Authority(String name) {
       this.name = name;
    }
 
+   // Getter
+   public String getName() {
+      return name;
+   }
+
+   // Setter
+   public void setName(String name) {
+      this.name = name;
+   }
+
+   // Compare two Authority objects
    @Override
    public boolean equals(Object o) {
       if (this == o) return true;
