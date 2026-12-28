@@ -42,4 +42,3 @@ public class ShoppingCartService
         // TODO: Delete all cart items for this user
     }
 }
-
