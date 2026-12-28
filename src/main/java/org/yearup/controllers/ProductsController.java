@@ -67,9 +67,11 @@ public class ProductsController
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteProduct(@PathVariable int id)
     {
-        if (productService.getById(id) == null)
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
+        if (product == null)
+        {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
         productService.delete(id);
         return ResponseEntity.noContent().build();
     }
