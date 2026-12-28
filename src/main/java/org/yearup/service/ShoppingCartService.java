@@ -25,9 +25,10 @@ public class ShoppingCartService
     }
 
     // POST: Add a product
-    public void addProduct(int userId, int productId)
+    public ShoppingCart addProduct(int userId, int productId)
     {
         // TODO: Add product or increase quantity
+        return null;
     }
 
     // PUT: Update quantity
