@@ -15,76 +15,113 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import org.yearup.models.Profile;
-import org.yearup.service.ProfileService;
-import org.yearup.service.UserService;
+import org.yearup.models.User;
 import org.yearup.models.authentication.LoginDto;
 import org.yearup.models.authentication.LoginResponseDto;
 import org.yearup.models.authentication.RegisterUserDto;
-import org.yearup.models.User;
 import org.yearup.security.jwt.JWTFilter;
 import org.yearup.security.jwt.TokenProvider;
+import org.yearup.service.ProfileService;
+import org.yearup.service.UserService;
 
 @RestController
 @CrossOrigin
-@PreAuthorize("permitAll()")
-public class AuthenticationController {
-
+public class AuthenticationController
+{
     private final TokenProvider tokenProvider;
     private final AuthenticationManager authenticationManager;
-    private UserService userService;
-    private ProfileService profileService;
+    private final UserService userService;
+    private final ProfileService profileService;
 
-    public AuthenticationController(TokenProvider tokenProvider, AuthenticationManager authenticationManager, UserService userService, ProfileService profileService) {
+    public AuthenticationController(
+            TokenProvider tokenProvider,
+            AuthenticationManager authenticationManager,
+            UserService userService,
+            ProfileService profileService)
+    {
         this.tokenProvider = tokenProvider;
         this.authenticationManager = authenticationManager;
         this.userService = userService;
         this.profileService = profileService;
     }
 
-    @RequestMapping(value = "/login", method = RequestMethod.POST)
-    public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginDto loginDto) {
+    // LOGIN
+    @PostMapping("/login")
+    @PreAuthorize("permitAll()")
+    public ResponseEntity<LoginResponseDto> login(
+            @Valid @RequestBody LoginDto loginDto)
+    {
         try
         {
             UsernamePasswordAuthenticationToken authenticationToken =
-                    new UsernamePasswordAuthenticationToken(loginDto.getUsername(), loginDto.getPassword());
+                    new UsernamePasswordAuthenticationToken(
+                            loginDto.getUsername(),
+                            loginDto.getPassword()
+                    );
 
-            Authentication authentication = authenticationManager.authenticate(authenticationToken);
-            SecurityContextHolder.getContext().setAuthentication(authentication);
+            Authentication authentication =
+                    authenticationManager.authenticate(authenticationToken);
+
+            SecurityContextHolder.getContext()
+                    .setAuthentication(authentication);
+
             String jwt = tokenProvider.createToken(authentication, false);
 
             User user = userService.getByUserName(loginDto.getUsername());
 
             HttpHeaders httpHeaders = new HttpHeaders();
-            httpHeaders.add(JWTFilter.AUTHORIZATION_HEADER, "Bearer " + jwt);
-            return new ResponseEntity<>(new LoginResponseDto(jwt, user), httpHeaders, HttpStatus.OK);
+            httpHeaders.add(
+                    JWTFilter.AUTHORIZATION_HEADER,
+                    "Bearer " + jwt
+            );
+
+            return new ResponseEntity<>(
+                    new LoginResponseDto(jwt, user),
+                    httpHeaders,
+                    HttpStatus.OK
+            );
         }
         catch (AuthenticationException e)
         {
-            // bad username/password -> 401 (not a 500)
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid username or password.");
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid username or password."
+            );
         }
     }
 
-    @ResponseStatus(HttpStatus.CREATED)
-    @RequestMapping(value = "/register", method = RequestMethod.POST)
-    public ResponseEntity<User> register(@Valid @RequestBody RegisterUserDto newUser) {
-
+    // REGISTER
+    @PostMapping("/register")
+    @PreAuthorize("permitAll()")
+    public ResponseEntity<User> register(
+            @Valid @RequestBody RegisterUserDto newUser)
+    {
         boolean exists = userService.exists(newUser.getUsername());
+
         if (exists)
         {
-            // duplicate username -> 400 (not a 500)
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User Already Exists.");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "User Already Exists."
+            );
         }
 
-        // create user
-        User user = userService.create(new User(0, newUser.getUsername(), newUser.getPassword(), newUser.getRole()));
+        // Create user
+        User user = userService.create(
+                new User(
+                        0,
+                        newUser.getUsername(),
+                        newUser.getPassword(),
+                        newUser.getRole()
+                )
+        );
 
-        // create profile
+        // Create profile
         Profile profile = new Profile();
         profile.setUserId(user.getId());
+
         profileService.create(profile);
 
         return new ResponseEntity<>(user, HttpStatus.CREATED);
     }
-
 }
