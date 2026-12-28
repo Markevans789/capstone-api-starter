@@ -70,13 +70,11 @@ public class ProductsController
 
     @DeleteMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ResponseEntity<Void> deleteProduct(@PathVariable int id)
+    public ResponseEntity deleteProduct(@PathVariable int id)
     {
-
-        if (product == null)
-        {
+        if (productService.getById(id) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        }
+
         productService.delete(id);
         return ResponseEntity.noContent().build();
     }
