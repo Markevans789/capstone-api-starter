@@ -19,5 +19,19 @@ public class RegisterUserDto {
     @NotBlank(message = "Please select a role for this user.")
     private String role;
 
+    // Default constructor
+    public RegisterUserDto() {
+    }
+
+    // Constructor
+    public RegisterUserDto(String username, String password,
+                           String confirmPassword, String role) {
+        this.username = username;
+        this.password = password;
+        this.confirmPassword = confirmPassword;
+        this.role = role;
+    }
+
+
 
 
