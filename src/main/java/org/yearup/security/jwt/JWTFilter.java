@@ -29,3 +29,50 @@ public class JWTFilter extends GenericFilterBean {
     // Token provider handles JWT validation
     private final TokenProvider tokenProvider;
 
+    // Constructor
+    public JWTFilter(TokenProvider tokenProvider) {
+        this.tokenProvider = tokenProvider;
+    }
+
+    @Override
+    public void doFilter(
+            ServletRequest servletRequest,
+            ServletResponse servletResponse,
+            FilterChain filterChain
+    ) throws IOException, ServletException {
+
+        HttpServletRequest request =
+                (HttpServletRequest) servletRequest;
+
+        // Get the JWT token from the request
+        String jwt = resolveToken(request);
+
+        // Get the requested API endpoint
+        String requestURI = request.getRequestURI();
+
+        try {
+
+            // Check whether the JWT exists and is valid
+            if (StringUtils.hasText(jwt)
+                    && tokenProvider.validateToken(jwt)) {
+
+                // Get authentication information
+                Authentication authentication =
+                        tokenProvider.getAuthentication(jwt);
+
+                // Store authenticated user in security context
+                SecurityContextHolder.getContext()
+                        .setAuthentication(authentication);
+
+                LOG.debug(
+                        "Authentication successful for user '{}', URI: {}",
+                        authentication.getName(),
+                        requestURI
+                );
+
+            } else {
+
+            }
+        }
+    }
+}
