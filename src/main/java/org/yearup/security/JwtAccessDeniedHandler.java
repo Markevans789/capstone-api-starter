@@ -12,11 +12,16 @@ import java.io.IOException;
 public class JwtAccessDeniedHandler implements AccessDeniedHandler {
 
     @Override
-    public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException) throws IOException {
-        // This is invoked when user tries to access a secured REST resource without the necessary authorization
-        // We should just send a 403 Forbidden response because there is no 'error' page to redirect to
-        // Here you can place any message you want
-        response.sendError(HttpServletResponse.SC_FORBIDDEN, accessDeniedException.getMessage());
+    public void handle(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            AccessDeniedException accessDeniedException
+    ) throws IOException {
+
+        // Return 403 Forbidden when a user does not have permission
+        response.sendError(
+                HttpServletResponse.SC_FORBIDDEN,
+                "Access Denied: You do not have permission to access this resource."
+        );
     }
 }
-
