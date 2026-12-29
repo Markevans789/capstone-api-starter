@@ -55,3 +55,41 @@ public class User {
    @PostLoad
    private void onLoad() {
 
+      this.activated = true;
+      setAuthorities(this.role);
+   }
+
+   // Getters and Setters
+
+   public int getId() {
+      return id;
+   }
+
+   public void setId(int id) {
+      this.id = id;
+   }
+
+   public String getUsername() {
+      return username;
+   }
+
+   public void setUsername(String username) {
+      this.username = username;
+   }
+
+   public String getPassword() {
+      return password;
+   }
+
+   public void setPassword(String password) {
+      this.password = password;
+   }
+
+   public boolean isActivated() {
+      return activated;
+   }
+
+   public void setActivated(boolean activated) {
+      this.activated = activated;
+   }
+
