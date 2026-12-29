@@ -93,3 +93,110 @@ public class User {
       this.activated = activated;
    }
 
+   public Set<Authority> getAuthorities() {
+      return authorities;
+   }
+
+   public void setAuthorities(Set<Authority> authorities) {
+
+      this.authorities = new HashSet<>();
+
+      if (authorities != null) {
+         this.authorities.addAll(authorities);
+      }
+   }
+
+   // Convert role string into authorities
+   public void setAuthorities(String authorities) {
+
+      this.role = authorities;
+
+      this.authorities.clear();
+
+      if (authorities == null || authorities.isBlank()) {
+         return;
+      }
+
+      String[] roles = authorities.split(",");
+
+      for (String r : roles) {
+         addRole(r);
+      }
+   }
+
+   // Add a role
+   public void addRole(String role) {
+
+      if (role == null || role.isBlank()) {
+         return;
+      }
+
+      String cleanedRole = role.trim();
+
+      String authority = cleanedRole.startsWith("ROLE_")
+              ? cleanedRole
+              : "ROLE_" + cleanedRole;
+
+      this.authorities.add(new Authority(authority));
+   }
+
+   // Get the user's role
+   @JsonIgnore
+   public String getRole() {
+
+      if (!authorities.isEmpty()) {
+
+         for (Authority authority : authorities) {
+            return authority.getName().toUpperCase();
+         }
+      }
+
+      return "ROLE_USER";
+   }
+
+   // Compare users by ID
+   @Override
+   public boolean equals(Object o) {
+
+      if (this == o) {
+         return true;
+      }
+
+      if (!(o instanceof User)) {
+         return false;
+      }
+
+      User user = (User) o;
+
+      return id == user.id
+              && activated == user.activated
+              && Objects.equals(username, user.username)
+              && Objects.equals(password, user.password)
+              && Objects.equals(authorities, user.authorities);
+   }
+
+   // Generate hash code
+   @Override
+   public int hashCode() {
+
+      return Objects.hash(
+              id,
+              username,
+              password,
+              activated,
+              authorities
+      );
+   }
+
+   // Display user information
+   @Override
+   public String toString() {
+
+      return "User{" +
+              "id=" + id +
+              ", username='" + username + '\'' +
+              ", activated=" + activated +
+              ", authorities=" + authorities +
+              '}';
+   }
+}
