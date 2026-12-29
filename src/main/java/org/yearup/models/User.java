@@ -38,3 +38,20 @@ public class User {
    public User() {
       this.activated = true;
    }
+
+   // Constructor with parameters
+   public User(int id, String username,
+               String password, String authorities) {
+
+      this.id = id;
+      this.username = username;
+      this.password = password;
+      this.activated = true;
+
+      setAuthorities(authorities);
+   }
+
+   // Load user roles after retrieving from database
+   @PostLoad
+   private void onLoad() {
+
