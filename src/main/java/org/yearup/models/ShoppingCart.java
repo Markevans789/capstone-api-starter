@@ -38,7 +38,7 @@ public class ShoppingCart
         BigDecimal total = items.values()
                             .stream()
                             .map(ShoppingCartItem::getLineTotal)
-                            .reduce(BigDecimal.ZERO, BigDecimal::add);
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         return total;
     }
