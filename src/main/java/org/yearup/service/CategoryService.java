@@ -16,32 +16,9 @@ public class CategoryService
         this.categoryRepository = categoryRepository;
     }
 
+    // Get all categories
     public List<Category> getAllCategories()
     {
-        // get all categories
-        return null;
+        return categoryRepository.findAll();
     }
 
-    public Category getById(int categoryId)
-    {
-        // get category by id
-        return null;
-    }
-
-    public Category create(Category category)
-    {
-        // create a new category
-        return null;
-    }
-
-    public Category update(int categoryId, Category category)
-    {
-        // update category and return the updated category
-        return null;
-    }
-
-    public void delete(int categoryId)
-    {
-        // delete category
-    }
-}
