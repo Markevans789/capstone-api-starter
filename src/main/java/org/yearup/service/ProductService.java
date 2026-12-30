@@ -69,3 +69,42 @@ public class ProductService
         // Set ID to 0 so the database can generate a new ID
         product.setProductId(0);
 
+        return productRepository.save(product);
+    }
+
+    // Update an existing product
+    public Product update(int productId, Product product)
+    {
+        // Find the existing product
+        Product existing = productRepository.findById(productId)
+                .orElseThrow(() ->
+                        new NoSuchElementException(
+                                "Product not found with ID: " + productId));
+
+        // Update product information
+        existing.setName(product.getName());
+        existing.setPrice(product.getPrice());
+        existing.setCategoryId(product.getCategoryId());
+        existing.setDescription(product.getDescription());
+        existing.setSubCategory(product.getSubCategory());
+        existing.setFeatured(product.isFeatured());
+        existing.setImageUrl(product.getImageUrl());
+
+        // Save updated product
+        return productRepository.save(existing);
+    }
+
+    // Delete a product
+    public void delete(int productId)
+    {
+        // Check whether the product exists
+        if (!productRepository.existsById(productId))
+        {
+            throw new NoSuchElementException(
+                    "Product not found with ID: " + productId);
+        }
+
+        // Delete the product
+        productRepository.deleteById(productId);
+    }
+}
