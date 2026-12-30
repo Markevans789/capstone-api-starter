@@ -22,3 +22,43 @@ public class CategoryService
         return categoryRepository.findAll();
     }
 
+    // Get category by ID
+    public Category getById(int categoryId)
+    {
+        return categoryRepository.findById(categoryId)
+                .orElse(null);
+    }
+
+    // Create a new category
+    public Category create(Category category)
+    {
+        return categoryRepository.save(category);
+    }
+
+    // Update an existing category
+    public Category update(int categoryId, Category category)
+    {
+        Category existingCategory = categoryRepository
+                .findById(categoryId)
+                .orElse(null);
+
+        if (existingCategory == null)
+        {
+            return null;
+        }
+
+        existingCategory.setName(category.getName());
+        existingCategory.setDescription(category.getDescription());
+
+        return categoryRepository.save(existingCategory);
+    }
+
+    // Delete a category
+    public void delete(int categoryId)
+    {
+        if (categoryRepository.existsById(categoryId))
+        {
+            categoryRepository.deleteById(categoryId);
+        }
+    }
+}
